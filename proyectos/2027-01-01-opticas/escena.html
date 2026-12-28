@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ópticas · ¿Mejor así o así?</title>
+<script src="../../marca/logo.js"></script>
+<style>
+  :root { --marino:#0E2745; --azul:#3A8BE0; --verde:#5FCBA6; --coral:#FF7A59; --crema:#FFF4EA; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0B1F3B; }
+  body { font-family: "Segoe UI", "Open Sans", system-ui, sans-serif; }
+  .c { position: absolute; inset: 0; }
+  .t { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; font-weight: 900; letter-spacing: -2px; line-height: 1.12; text-align: center; color: #fff; }
+  #fondo { background: radial-gradient(900px 900px at 20% 12%, #1D4A85, transparent 70%), radial-gradient(900px 900px at 90% 82%, #1A4A52, transparent 70%), #0B1F3B; }
+
+  /* A · optotipo */
+  #caja { position: absolute; left: 120px; top: 236px; width: 840px; height: 1250px; border-radius: 48px; background: #F7FAFD; border: 14px solid #D5DEE9; }
+  #caja::before { content: ""; position: absolute; inset: 0; border-radius: 34px; background: radial-gradient(circle at 50% 40%, #fff, #E6EEF6); }
+  #halo { position: absolute; left: -100px; top: 0; width: 1280px; height: 1720px; background: radial-gradient(closest-side, rgba(170,210,255,.5), transparent); }
+  .letra { position: absolute; left: 0; top: 0; font-weight: 900; line-height: 1; color: var(--marino); transform-origin: 0 0; white-space: pre; font-size: 200px; }
+  .num { position: absolute; right: 150px; font-size: 26px; font-weight: 600; color: #7B8DA3; }
+
+  /* móvil */
+  .movil { position: absolute; left: 0; top: 0; width: 532px; height: 952px; padding: 16px; border-radius: 72px; background: #091526; box-shadow: 0 0 0 4px #33507A, 0 40px 90px rgba(3,12,28,.45); transform-origin: 0 0; }
+  .pant { position: relative; width: 500px; height: 920px; border-radius: 56px; overflow: hidden; background: #fff; }
+
+  /* web antigua: 1000 px de ancho, encogida a la mitad */
+  #vieja { position: absolute; left: 0; top: 0; width: 1000px; height: 1840px; transform-origin: 0 0; background: #E9E1C8; color: #4a4030; font-family: Georgia, "DejaVu Serif", serif; font-size: 18px; line-height: 1.5; padding: 26px; }
+  #vieja .cab { height: 170px; background: linear-gradient(#8f7f55, #5c4f30); border: 5px ridge #c9b98a; color: #FBE9A6; text-align: center; font-size: 46px; font-style: italic; padding-top: 38px; text-shadow: 3px 3px 0 #2d2614; }
+  #vieja .cab small { display: block; font-size: 16px; }
+  #vieja .cols { display: flex; gap: 18px; margin-top: 18px; }
+  #vieja .menu { width: 200px; border: 3px ridge #b9aa7c; padding: 14px; background: #d9cfae; }
+  #vieja .menu u { display: block; color: #1d2fb5; margin-bottom: 12px; }
+  #vieja .cont { flex: 1; }
+  #vieja h2 { font-size: 24px; color: #6d1f1f; border-bottom: 2px dotted #6d1f1f; margin: 16px 0 8px; }
+  #vieja td { border: 2px groove #b9aa7c; padding: 6px 10px; font-size: 16px; }
+  #vieja .foto { float: right; width: 210px; height: 140px; border: 4px ridge #b9aa7c; background: #cfc6a6; margin: 0 0 8px 14px; }
+
+  /* web nueva */
+  #nueva { position: absolute; inset: 0; background: var(--crema); color: #26201C; }
+  #nueva .cab { height: 104px; padding: 40px 32px 0; display: flex; justify-content: space-between; align-items: center; font-weight: 900; font-size: 32px; letter-spacing: -1px; }
+  #nueva .men { width: 38px; height: 26px; border-top: 6px solid #26201C; border-bottom: 6px solid #26201C; }
+  #nueva .hero { position: absolute; left: 24px; right: 24px; top: 122px; height: 186px; border-radius: 34px; background: #FFD9C7; overflow: hidden; }
+  #nueva h1 { position: absolute; left: 0; right: 0; top: 326px; text-align: center; font-size: 50px; line-height: 1.04; letter-spacing: -2px; font-weight: 900; }
+  #nueva .pill { position: absolute; left: 50%; top: 446px; transform: translateX(-50%); white-space: nowrap; background: #DDF5EA; color: #0C5A41; font-weight: 700; font-size: 25px; padding: 9px 22px; border-radius: 99px; }
+  #nueva .fila { position: absolute; left: 24px; right: 24px; height: 92px; border-radius: 26px; background: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 26px; font-size: 28px; font-weight: 600; }
+  #nueva .fila b { font-weight: 900; font-size: 32px; }
+  #boton { position: absolute; left: 24px; right: 24px; top: 742px; height: 116px; border-radius: 34px; color: #fff; font-weight: 900; font-size: 36px; letter-spacing: -.5px; display: grid; place-items: center; }
+  #boton span { grid-area: 1/1; }
+
+  .dedo { position: absolute; width: 84px; height: 84px; margin: -42px; border-radius: 50%; background: rgba(58,139,224,.45); border: 5px solid #fff; box-shadow: 0 0 0 3px rgba(14,39,69,.5); }
+  .op { position: absolute; width: 170px; height: 170px; margin: -85px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 104px; line-height: 1; padding-bottom: 12px; }
+
+  /* cierre */
+  #cta { background: linear-gradient(120deg, #2F7DD2, #2E9C7A); border-radius: 99px; padding: 26px 46px 30px; font-size: 41px; letter-spacing: -1px; }
+</style>
+</head>
+<body>
+<div id="todo" class="c">
+  <div id="fondo" class="c"></div>
+
+  <div id="A" class="c">
+    <div id="halo"></div>
+    <div id="caja"></div>
+    <div id="nums"></div>
+    <div id="borroso" class="c"></div>
+    <div id="nitido" class="c"></div>
+    <div id="subraya" style="position:absolute;left:225px;top:990px;width:630px;height:22px;border-radius:11px;background:var(--coral);transform-origin:0 50%"></div>
+    <div class="t" id="pregunta" data-texto style="top:1366px;font-size:76px;color:#2F7DD2">¿Puedes leerlo?</div>
+    <svg id="lupa" class="c" width="1080" height="1920" style="overflow:visible"></svg>
+  </div>
+
+  <div id="B" class="c">
+    <div id="calleB" class="c" style="filter:blur(13px)"></div>
+    <div id="calleN" class="c"></div>
+    <svg id="gafas" class="c" width="1080" height="1920" style="overflow:visible"></svg>
+    <div class="t" id="b1" data-texto style="top:1130px;font-size:98px">Gradúas la vista</div>
+    <div class="t" id="b2" data-texto style="top:1245px;font-size:98px;color:var(--verde)">a todo el barrio.</div>
+  </div>
+
+  <div id="claro" class="c" style="background:radial-gradient(1100px 1100px at 50% 55%, #fff, #D9E9F7)"></div>
+
+  <div class="movil" id="mV"><div class="pant"><div id="vieja">
+    <div class="cab">~ Óptica Lumarela ~<small>Bienvenidos a nuestra página web</small></div>
+    <div class="cols">
+      <div class="menu"><u>Inicio</u><u>Quiénes somos</u><u>Productos</u><u>Galería de fotos</u><u>Enlaces</u><u>Libro de visitas</u><u>Cómo llegar</u><u>Contacto</u><u>Mapa del sitio</u><u>Tablón</u><u>Formulario de cita</u><u>Preguntas</u><u>Aviso legal</u></div>
+      <div class="cont">
+        <div class="foto"></div>
+        <h2>Bienvenidos</h2>
+        <p>Les damos la bienvenida a la página web de Óptica Lumarela, donde encontrarán toda la información sobre nuestro establecimiento, nuestros productos y nuestros servicios de óptica y graduación de la vista. Navegue por el menú de la izquierda para acceder a las distintas secciones.</p>
+        <h2>Horario de invierno</h2>
+        <table><tr><td>Lunes a viernes</td><td>Mañanas: consultar</td><td>Tardes: consultar</td></tr><tr><td>Sábados</td><td>Mañanas: según temporada</td><td>Tardes: ver tablón</td></tr></table>
+        <h2>Nuestros servicios</h2>
+        <p>Graduación de la vista, gafas graduadas, gafas de sol, lentes de contacto, reparación de monturas, cambio de plaquetas, ajuste de varillas y otros servicios que podrá consultar en nuestro establecimiento en el horario indicado más arriba.</p>
+        <h2>Citas</h2>
+        <p>Para pedir cita descargue el formulario, imprímalo, rellénelo y entréguelo en el mostrador de nuestro establecimiento.</p>
+        <h2>Aviso</h2>
+        <p>Página optimizada para pantallas de 1024 x 768. Si no ve correctamente el contenido, cambie de ordenador.</p>
+        <h2>Galería de fotos</h2>
+        <div class="foto" style="float:none;display:inline-block;margin:0 8px 0 0"></div><div class="foto" style="float:none;display:inline-block;margin:0 8px 0 0"></div><div class="foto" style="float:none;display:inline-block;margin:0 8px 0 0"></div>
+        <h2>Libro de visitas</h2>
+        <p>Si lo desea, puede dejar su opinión en nuestro libro de visitas. Los mensajes se revisan una vez al mes y se publican por orden de llegada en la sección correspondiente del menú de la izquierda.</p>
+        <h2>Cómo llegar</h2>
+        <p>Nuestro establecimiento se encuentra en la plaza, junto a la fuente. Consulte el plano en la sección correspondiente o pregunte en el quiosco. Hay aparcamiento en las calles cercanas.</p>
+        <h2>Enlaces</h2>
+        <p>En esta sección encontrará enlaces a otras páginas que pueden resultarle de interés. Para volver al inicio, utilice el botón de atrás de su navegador o pulse sobre el título de la página.</p>
+      </div>
+    </div>
+  </div>
+  <div class="dedo" id="d1"></div><div class="dedo" id="d2"></div></div></div>
+
+  <div class="movil" id="mN"><div class="pant"><div id="nueva">
+    <div class="cab"><span>Lumarela</span><span class="men"></span></div>
+    <div class="hero"><svg width="452" height="186" viewBox="0 0 452 186"><circle cx="400" cy="20" r="80" fill="#FFC5AB"/><g fill="rgba(255,255,255,.65)" stroke="#26201C" stroke-width="13"><rect x="66" y="52" width="136" height="96" rx="42"/><rect x="250" y="52" width="136" height="96" rx="42"/><path d="M202 88q24-24 48 0" fill="none"/><path d="M66 82L34 68M386 82l32-14" stroke-linecap="round"/></g><path d="M96 118l34-40M282 118l34-40" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg></div>
+    <h1>Tus gafas,<br>a tu medida</h1>
+    <div class="pill">Abierto hasta las 20:30</div>
+    <div class="fila" style="top:522px"><span>Revisión</span><b>25 €</b></div>
+    <div class="fila" style="top:628px"><span>Gafas graduadas</span><b>89 €</b></div>
+    <div id="boton"><span id="bo1">Reservar revisión</span><span id="bo2">Cita: jueves, 17:30</span></div>
+  </div><div class="dedo" id="d3"></div></div></div>
+
+  <svg id="iris" class="c" width="1080" height="1920"></svg>
+
+  <div class="t" id="c1" data-texto style="top:238px;font-size:92px">Pero en tu web<br><span style="color:var(--coral)">toca hacer esto:</span></div>
+  <div class="t" id="c2" data-texto style="top:238px;font-size:92px">Zoom. Más zoom.<br><span style="color:var(--coral)">¿Y el horario?</span></div>
+
+  <div class="t" id="p1" data-texto style="top:242px;font-size:100px">¿Mejor así…</div>
+  <div class="t" id="p2" data-texto style="top:242px;font-size:100px">…o así?</div>
+  <div class="t" id="p3" data-texto style="top:242px;font-size:100px">La 2. Se lee sola.</div>
+  <div class="op" id="o1" style="left:410px;top:1375px">1</div>
+  <div class="op" id="o2" style="left:670px;top:1375px">2</div>
+
+  <div class="t" id="e1" data-texto style="top:234px;font-size:72px;color:var(--marino)">Horario, precios y cita.</div>
+  <div class="t" id="e2" data-texto style="top:326px;font-size:118px;color:#1F6CC0">De un vistazo.</div>
+
+  <div id="F" class="c">
+    <div id="logo" style="position:absolute;left:410px;top:370px;width:260px;height:260px"></div>
+    <svg id="aro" class="c" width="1080" height="1920"></svg>
+    <div class="t" id="f1" data-texto style="top:742px;font-size:66px">Lead &amp; Quote</div>
+    <div class="t" id="f2" data-texto style="top:868px;font-size:88px">Webs que se leen<br><span style="color:var(--verde)">sin forzar la vista.</span></div>
+    <div class="t" id="cta" style="top:1152px"><span data-texto>Te enseñamos cómo quedaría la tuya</span></div>
+    <div class="t" id="f3" data-texto style="top:1318px;font-size:46px;font-weight:700;letter-spacing:0;color:#CFE0F2">@_leadandquote_</div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const lim = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const pr = (t, a, d) => lim((t - a) / d);
+const sale = x => 1 - Math.pow(1 - x, 3);
+const suave = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const rebote = x => x <= 0 ? 0 : 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2);
+const mez = (a, b, x) => a + (b - a) * x;
+// Recorre puntos [t, v1, v2...] con curva suave entre cada par.
+function ruta(t, k, curva = suave) {
+  if (t <= k[0][0]) return k[0].slice(1);
+  for (let i = 1; i < k.length; i++) if (t < k[i][0]) {
+    const x = curva((t - k[i - 1][0]) / (k[i][0] - k[i - 1][0]));
+    return k[i].slice(1).map((v, j) => mez(k[i - 1][j + 1], v, x));
+  }
+  return k[k.length - 1].slice(1);
+}
+const ver = (el, o) => { el.style.opacity = o; el.style.visibility = o < .002 ? 'hidden' : 'visible'; };
+// Entrada y salida de un rótulo: sube con rebote y se va hacia arriba.
+function rotulo(id, t, a, b, desde = 70) {
+  const e = pr(t, a, .4), s = pr(t, b, .22), el = $(id);
+  ver(el, t < a || s >= 1 ? 0 : lim(e * 3) * (1 - s));
+  el.style.transform = `translateX(-50%) translateY(${(1 - rebote(e)) * desde - s * 50}px)`;
+}
+
+/* ---------- tiempos (todo cae en pulsos de medio segundo) ---------- */
+const T = { nitido: 3, apaga: 5.1, B: 5.5, C: 8.5, D: 13.5, clics: [15, 16.5, 17], elige: 17.5, E: 19.5, toque: 21.75, F: 24 };
+window.DURACION = 27;
+window.EVENTOS = [
+  { t: .5, tipo: 'letra' }, { t: 1, tipo: 'letra' }, { t: 1.75, tipo: 'letra' }, { t: 2.5, tipo: 'letra' },
+  { t: 3, tipo: 'clic' }, { t: 3.35, tipo: 'vuelo' }, { t: 4, tipo: 'golpe' }, { t: 5.1, tipo: 'interruptor' },
+  { t: 8.45, tipo: 'vuelo' }, { t: 10, tipo: 'zoom' }, { t: 10.75, tipo: 'zoom' }, { t: 11.75, tipo: 'error' }, { t: 13, tipo: 'vuelo' },
+  { t: 13.5, tipo: 'clic' }, { t: 15, tipo: 'clic' }, { t: 16.5, tipo: 'clic' }, { t: 17, tipo: 'clic' }, { t: 17.5, tipo: 'bien' },
+  { t: 19.5, tipo: 'vuelo' }, { t: 21.75, tipo: 'toque' }, { t: 22, tipo: 'bien' }, { t: 23.75, tipo: 'vuelo' }, { t: 24.35, tipo: 'clic' },
+];
+
+/* ---------- A: letras del optotipo que se recolocan ---------- */
+const medidor = document.createElement('canvas').getContext('2d');
+let letras = [];
+function linea(txt, px, base, separa) {
+  medidor.font = `900 ${px}px "Segoe UI", "Open Sans", system-ui`;
+  const w = [...txt].map(c => medidor.measureText(c).width + (c === ' ' ? 0 : separa));
+  let x = 540 - (w.reduce((a, b) => a + b, 0) - separa) / 2;
+  return [...txt].map((c, i) => { const r = { c, x, y: base - px, px }; x += w[i]; return r; }).filter(l => l.c !== ' ');
+}
+function montarLetras() {
+  const de = [...linea('T', 330, 640, 0), ...linea('UW', 230, 860, 90), ...linea('EBN', 168, 1040, 100), ...linea('OSELEE', 108, 1190, 42)];
+  const a = [...linea('TU WEB', 176, 800, 2), ...linea('NO SE LEE', 136, 955, 0)];
+  letras = de.map((d, i) => ({ c: d.c, d, a: a[i] }));
+  for (const capa of ['borroso', 'nitido']) $(capa).innerHTML = letras.map(l => `<div class="letra">${l.c}</div>`).join('');
+  $('nums').innerHTML = [['0,1', 540], ['0,3', 780], ['0,6', 975], ['1,0', 1135]].map(([n, y]) => `<div class="num" style="top:${y}px">${n}</div>`).join('');
+}
+const metal = `<defs><linearGradient id="met" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F8FC"/><stop offset=".45" stop-color="#8FA3BA"/><stop offset=".6" stop-color="#E4ECF4"/><stop offset="1" stop-color="#5F758F"/></linearGradient></defs>`;
+$('lupa').innerHTML = metal + `<g id="lupaG"><rect x="-24" y="190" width="48" height="150" rx="22" fill="url(#met)"/><circle r="203" fill="rgba(120,190,255,.10)" stroke="url(#met)" stroke-width="30"/><circle r="186" fill="none" stroke="#33485F" stroke-width="4"/><path d="M-120-100A156 156 0 0 1-30-153" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".8"/></g>`;
+
+function pintaA(t) {
+  const vis = t < T.B + .1; ver($('A'), vis ? 1 : 0); if (!vis) return;
+  const [lx, ly] = ruta(t, [[-.25, 900, 250], [.5, 540, 520], [.95, 400, 775], [1.4, 690, 775], [1.75, 745, 980], [2.2, 335, 980], [2.45, 290, 1150], [2.95, 800, 1150], [3.4, 1500, 1330]]);
+  const foco = pr(t, T.nitido, .12);
+  letras.forEach((l, i) => {
+    const x = suave(pr(t, 3.35 + i * .025, .55));
+    const s = mez(l.d.px, l.a.px, x) / 200, arco = Math.sin(x * Math.PI) * (i % 2 ? 90 : -90);
+    const tf = `translate(${mez(l.d.x, l.a.x, x)}px, ${mez(l.d.y, l.a.y, x) + arco}px) scale(${s}) rotate(${Math.sin(x * Math.PI) * (i % 2 ? 14 : -14)}deg)`;
+    $('borroso').children[i].style.transform = tf; $('nitido').children[i].style.transform = tf;
+  });
+  ver($('borroso'), 1 - foco); $('borroso').style.filter = 'blur(20px)';
+  $('borroso').style.clipPath = 'none';
+  // Mientras la lente pasa, solo se ve nítido lo que hay debajo.
+  $('nitido').style.clipPath = foco < 1 ? `circle(188px at ${lx}px ${ly}px)` : 'none';
+  const agujero = `radial-gradient(circle 188px at ${lx}px ${ly}px, transparent 99%, #000 100%)`;
+  $('borroso').style.webkitMaskImage = foco < 1 ? agujero : 'none';
+  $('lupaG').setAttribute('transform', `translate(${lx} ${ly}) rotate(${-24 + (lx - 540) * .03})`);
+  ver($('nums'), 1 - pr(t, 3.1, .25));
+  const f = pr(t, 2.3, .2); ver($('pregunta'), 1 - f);
+  $('pregunta').style.transform = `translateX(-50%) scale(${1 + Math.sin(t * 6) * .012})`;
+  $('subraya').style.transform = `scaleX(${sale(pr(t, 4, .35))})`; ver($('subraya'), t > 4 ? 1 : 0);
+  // La caja de luz parpadea y se apaga.
+  let luz = 1; if (t > T.apaga) luz = t < 5.17 ? .25 : t < 5.24 ? .85 : .1;
+  $('halo').style.opacity = luz * (.85 + .1 * Math.sin(t * 3));
+  $('caja').style.filter = luz < 1 ? `brightness(${mez(.16, 1, luz)})` : 'none';
+  $('A').style.transform = `translateY(${-suave(pr(t, 5.2, .4)) * 1900}px)`;
+}
+
+/* ---------- B: calle desenfocada y gafas ---------- */
+function calle() {
+  const tienda = (x, w, alto, pared, toldo, rotulo, extra) => {
+    const y = 960 - alto, n = 6, k = (w - 40) / n;
+    const rayas = [...Array(n)].map((_, i) => `<path d="M${x + 20 + i * k} 640h${k}v62a${k / 2} ${k / 2} 0 0 1-${k} 0z" fill="${i % 2 ? '#fff' : toldo}"/>`).join('');
+    const vent = [...Array(Math.max(0, Math.floor((alto - 420) / 130)))].map((_, f) => [0, 1].map(c => `<rect x="${x + 45 + c * (w / 2 - 8)}" y="${y + 40 + f * 130}" width="${w / 2 - 80}" height="86" rx="8" fill="#FFE2A0"/><path d="M${x + 45 + c * (w / 2 - 8)} ${y + 83 + f * 130}h${w / 2 - 80}" stroke="${pared}" stroke-width="7"/>`).join('')).join('');
+    return `<rect x="${x}" y="${y}" width="${w}" height="${alto}" fill="${pared}"/><rect x="${x - 6}" y="${y - 16}" width="${w + 12}" height="22" rx="6" fill="#0A1B33"/>${vent}
+      <rect x="${x + 20}" y="560" width="${w - 40}" height="72" rx="12" fill="#0E2745"/><text x="${x + w / 2}" y="613" text-anchor="middle" font-size="48" font-weight="900" fill="#fff" letter-spacing="2">${rotulo}</text>
+      <rect x="${x + 34}" y="690" width="${w - 68}" height="250" rx="10" fill="#FFF1CF"/>${extra}${rayas}`;
+  };
+  const flor = (x, c) => `<path d="M${x} 925v-70" stroke="#2E9C7A" stroke-width="8"/><circle cx="${x}" cy="845" r="21" fill="${c}"/><circle cx="${x}" cy="845" r="8" fill="#FFE2A0"/>`;
+  return `<svg width="1080" height="1920" viewBox="0 0 1080 1920" font-family="Segoe UI, Open Sans, sans-serif">
+    <circle cx="850" cy="330" r="62" fill="#FFE9B8"/>
+    <path d="M0 520h90v-90h130v60h150v-120h120v150h170v-90h150v60h270v470H0z" fill="#16365F"/>
+    ${tienda(20, 330, 610, '#E0785C', '#C2452D', 'PAN', `<g fill="#C98A3C"><rect x="75" y="860" width="220" height="16" rx="6" fill="#8A5A2B"/><ellipse cx="120" cy="842" rx="40" ry="20"/><ellipse cx="205" cy="842" rx="44" ry="20"/><ellipse cx="275" cy="846" rx="24" ry="14"/></g>`)}
+    ${tienda(362, 350, 480, '#4E86C6', '#2F7DD2', 'FLORES', flor(430, '#FF7A59') + flor(490, '#F2B8D0') + flor(550, '#FFD15C') + flor(610, '#FF7A59') + flor(655, '#F2B8D0'))}
+    ${tienda(724, 336, 660, '#3E9C82', '#2E7D68', 'LIBROS', `<g>${['#C2452D', '#2F7DD2', '#FFD15C', '#3E9C82', '#8A5A9B', '#E0785C'].map((c, i) => `<rect x="${785 + i * 36}" y="${820 + (i % 3) * 12}" width="28" height="${110 - (i % 3) * 12}" rx="4" fill="${c}"/>`).join('')}</g>`)}
+    <rect y="945" width="1080" height="40" fill="#8FA3BA"/><rect y="980" width="1080" height="1000" fill="#102B4E"/><rect y="980" width="1080" height="16" fill="#0A1B33"/><g fill="#3A5F8E"><rect x="60" y="1560" width="200" height="22" rx="8"/><rect x="440" y="1560" width="200" height="22" rx="8"/><rect x="820" y="1560" width="200" height="22" rx="8"/></g>
+    <path d="M356 955V470q0-40 40-40" fill="none" stroke="#0A1B33" stroke-width="13"/><circle cx="404" cy="436" r="25" fill="#FFE9B8"/>
+  </svg>`;
+}
+$('calleB').innerHTML = $('calleN').innerHTML = calle();
+$('gafas').innerHTML = `<g id="gafasG" fill="none" stroke="#FF7A59" stroke-width="34"><circle cx="-232" r="196" fill="rgba(150,210,255,.10)"/><circle cx="232" r="196" fill="rgba(150,210,255,.10)"/><path d="M-50-52q50-52 100 0"/><path d="M-424-50l-70-34M424-50l70-34" stroke-linecap="round"/><g stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".75"><path d="M-352-92A150 150 0 0 1-272-145M112-92A150 150 0 0 1 192-145"/></g></g>`;
+const circ = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`;
+function pintaB(t) {
+  const vis = t > 5.2 && t < 9.1; ver($('B'), vis ? 1 : 0); if (!vis) return;
+  const ent = suave(pr(t, 5.2, .45)), sal = suave(pr(t, 8.45, .5));
+  $('B').style.transform = `translate(${-sal * 1150}px, ${(1 - ent) * 1100}px)`;
+  const [gx, gy] = ruta(t, [[5.55, 1650, 560], [6.5, 270, 700], [7.4, 800, 690], [8.3, 540, 660]]);
+  $('gafasG').setAttribute('transform', `translate(${gx} ${gy})`);
+  $('calleN').style.clipPath = `path('${circ(gx - 232, gy, 182)}${circ(gx + 232, gy, 182)}')`;
+  rotulo('b1', t, 5.75, 99); rotulo('b2', t, 6.25, 99);
+}
+
+/* ---------- móviles e iris ---------- */
+const HUECO = { x: 540, y: 800, r: 372 };
+function movil(el, cx, cy, e) { el.style.transform = `translate(${cx - 266 * e}px, ${cy - 476 * e}px) scale(${e})`; }
+$('iris').innerHTML = metal.replaceAll('met', 'met2') + `<path id="tapa" fill-rule="evenodd" fill="#0B1F3B"/><g id="anillo"><circle id="an1" fill="none" stroke="url(#met2)" stroke-width="46"/><circle id="an2" fill="none" stroke="#0E2745" stroke-width="5"/><g id="marcas"></g></g>`;
+$('marcas').innerHTML = [...Array(36)].map((_, i) => `<path d="M0-${i % 3 ? 384 : 378}V-${i % 3 ? 398 : 412}" transform="rotate(${i * 10})" stroke="${i % 9 ? '#26394F' : '#FF7A59'}" stroke-width="${i % 9 ? 5 : 11}" stroke-linecap="round"/>`).join('');
+
+function pintaC(t) {
+  const enD = t >= T.D, dosD = (t >= 15 && t < 16.5) || t >= 17;
+  // web antigua
+  const v = $('mV'), verV = t > 8.4 && t < T.E && !(enD && dosD);
+  ver(v, verV ? 1 : 0);
+  if (verV) {
+    const e = suave(pr(t, 8.5, .55)), z = suave(pr(t, 13, .5));
+    movil(v, mez(1500, 540, e), mez(1000, enD ? 1010 : 1010, z), mez(1, 1.75, z));
+    const pasos = [[9.9, .5, 0, 0], [10.35, 1.15, -280, -330], [10.75, 1.15, -280, -330], [11.15, 2.5, -900, -1180], [11.6, 2.5, -900, -1180], [12.1, 2.5, -1650, -1900], [12.5, 2.5, -700, -560], [12.95, .5, 0, 0]];
+    const [s, x, y] = ruta(t, pasos);
+    $('vieja').style.transform = `translate(${x}px, ${y}px) scale(${s})`;
+    v.style.filter = enD ? 'blur(3px)' : 'none';
+    // Marcas de toque: se separan al hacer zoom y arrastran al buscar.
+    const zoomA = pr(t, 9.9, .45), zoomB = pr(t, 10.75, .4), arr = pr(t, 11.55, 1);
+    const act = (t > 9.75 && t < 10.45) ? zoomA : (t > 10.65 && t < 11.25) ? zoomB : -1;
+    const sep = 60 + 130 * suave(Math.max(0, act));
+    if (act >= 0) { [['d1', -1], ['d2', 1]].forEach(([d, g]) => { ver($(d), 1); $(d).style.left = 250 + g * sep * .7 + 'px'; $(d).style.top = 460 - g * sep + 'px'; }); }
+    else if (t > 11.5 && t < 12.55) { ver($('d1'), 1); ver($('d2'), 0); $('d1').style.left = 250 + Math.cos(arr * 6) * 130 + 'px'; $('d1').style.top = 460 + Math.sin(arr * 6) * 150 + 'px'; }
+    else { ver($('d1'), 0); ver($('d2'), 0); }
+  }
+  rotulo('c1', t, 8.75, 10.45); rotulo('c2', t, 10.7, 12.85);
+
+  // web nueva
+  const n = $('mN'), verN = (enD && dosD && t < T.F + .1);
+  ver(n, verN ? 1 : 0); ver($('claro'), t >= T.E - .02 && t < T.F + .1 ? 1 : 0);
+  if (verN) {
+    const z = suave(pr(t, T.E, .6)), flota = Math.sin((t - T.E) * 2) * 5 * z;
+    movil(n, 540, mez(1002, 1006, z) + flota, mez(1.6, 1, z));
+    const ap = pr(t, T.toque, .3), hecho = pr(t, 22, .3);
+    $('boton').style.background = hecho > 0 ? '#17815F' : '#D9481F';
+    $('boton').style.transform = `scale(${1 - Math.sin(ap * Math.PI) * .07 + Math.sin(hecho * Math.PI) * .08})`;
+    ver($('bo1'), hecho > 0 ? 0 : 1); ver($('bo2'), hecho > 0 ? 1 : 0);
+    const d = $('d3'), o = pr(t, 21.4, .2) * (1 - pr(t, 21.95, .15)); ver(d, o);
+    d.style.left = '250px'; d.style.top = '800px'; d.style.transform = `scale(${1.5 - .5 * sale(pr(t, 21.4, .35))})`;
+  }
+  rotulo('e1', t, 20, 23.7); rotulo('e2', t, 20.5, 23.7);
+}
+
+function pintaIris(t) {
+  const vis = t > 12.95 && t < T.F + .9; ver($('iris'), vis ? 1 : 0); if (!vis) return;
+  let r, y = HUECO.y;
+  if (t < T.E) r = mez(1250, HUECO.r, suave(pr(t, 13, .5)));
+  else if (t < 22.5) r = mez(HUECO.r, 1300, suave(pr(t, T.E, .6)));
+  else { r = mez(1300, 0, suave(pr(t, 23.55, .45))); y = mez(800, 500, suave(pr(t, 23.55, .45))); }
+  // Cada cambio de lente da un pequeño golpe al aparato.
+  const golpes = [13.5, 15, 16.5, 17]; let giro = 0, salto = 0;
+  golpes.forEach(g => { giro += rebote(pr(t, g - .06, .28)) * 30; salto += Math.sin(pr(t, g, .16) * Math.PI) * 9; });
+  $('tapa').setAttribute('d', `M0 0H1080V1920H0z${circ(540, y, Math.max(.1, r))}`);
+  $('tapa').setAttribute('fill', '#0D2341');
+  $('an1').setAttribute('r', r + 23); $('an2').setAttribute('r', r + 2);
+  $('anillo').setAttribute('transform', `translate(540 ${y + salto})`);
+  $('marcas').setAttribute('transform', `rotate(${giro}) scale(${r / HUECO.r})`);
+  $('anillo').style.opacity = r < 5 ? 0 : 1;
+  $('iris').style.opacity = 1 - pr(t, T.F, .5);
+}
+
+function pintaD(t) {
+  rotulo('p1', t, 13.5, 14.85); rotulo('p2', t, 15, 16.35); rotulo('p3', t, 17.6, 19.4);
+  const dos = (t >= 15 && t < 16.5) || t >= 17, sal = pr(t, 19.4, .2), ent = rebote(pr(t, 13.45, .35));
+  [['o1', !dos, 13.5, 16.5], ['o2', dos, 15, 17]].forEach(([id, on, a, b]) => {
+    const el = $(id); ver(el, t < 13.45 ? 0 : 1 - sal);
+    const g = Math.sin(pr(t, a, .3) * Math.PI) + Math.sin(pr(t, b, .3) * Math.PI), gana = id === 'o2' ? rebote(pr(t, 17.5, .35)) : 0;
+    const pierde = id === 'o1' ? suave(pr(t, 17.5, .3)) : 0;
+    el.style.transform = `scale(${ent * (1 + g * .14 + gana * .16) * (1 - pierde * .3)})`;
+    el.style.background = on ? (gana > 0 ? '#5FCBA6' : '#fff') : 'transparent';
+    el.style.color = on ? '#0E2745' : '#8FB0D6'; el.style.border = `7px solid ${on ? 'transparent' : '#4A6B96'}`;
+    if (pierde) el.style.opacity = (1 - sal) * (1 - pierde * .55);
+  });
+}
+
+$('logo').innerHTML = MARCA.logo(260);
+$('aro').innerHTML = metal.replaceAll('met', 'met3') + `<g id="aroG"><circle r="212" fill="none" stroke="url(#met3)" stroke-width="28"/><rect x="-22" y="198" width="44" height="120" rx="20" fill="url(#met3)"/></g>`;
+function pintaF(t) {
+  const vis = t >= T.F - .03; ver($('F'), vis ? 1 : 0); if (!vis) return;
+  const e = rebote(pr(t, T.F, .3)), foco = pr(t, 24.35, .1);
+  $('logo').style.transform = `scale(${e})`; $('logo').style.filter = foco < 1 ? `blur(${16 * (1 - foco)}px)` : 'none';
+  const [ax, ay, g] = ruta(t, [[24, 1350, 340, 40], [24.35, 540, 500, -30], [24.5, 540, 500, -30], [24.9, -330, 680, -80]]);
+  $('aroG').setAttribute('transform', `translate(${ax} ${ay}) rotate(${g})`);
+  [['f1', 24.3], ['f2', 24.45], ['cta', 24.7], ['f3', 24.85]].forEach(([id, a]) => rotulo(id, t, a, 99, 50));
+  const late = t > 25.3 ? 1 + Math.sin((t - 25.3) * Math.PI * 2) ** 2 * .025 : 1;
+  $('cta').style.transform += ` scale(${late})`;
+}
+
+window.pinta = t => { pintaA(t); pintaB(t); pintaC(t); pintaIris(t); pintaD(t); pintaF(t); };
+document.fonts.ready.then(() => { montarLetras(); pinta(0); window.LISTO = true; });
+</script>
+</body>
+</html>
