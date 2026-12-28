@@ -31,10 +31,19 @@ Una óptica gradúa la vista a todo el barrio, pero su web se hizo para ordenado
 
 ## Texto de la publicación
 
-Gradúas la vista a todo el barrio, pero en tu web hay que hacer zoom para encontrar el horario. Hacemos webs para ópticas que se leen bien en el móvil y donde pedir cita es cosa de un toque.
+¿La web de tu óptica se lee bien en el móvil? 👓
 
-Escríbenos y te enseñamos cómo quedaría la tuya 👓
+Quien necesita gafas o una revisión busca tres cosas: horario, precios y cómo pedir cita. Si no las encuentra a la primera, es fácil que acabe en otra óptica.
 
-#opticas #optometria #gafasgraduadas #paginasweb
+En Lead & Quote creamos webs para ópticas pensadas para convertir visitas en citas:
+✅ Horario, precios y servicios a la vista
+✅ Citas desde el móvil, también con la óptica cerrada
+✅ Un diseño propio, con el estilo de tu negocio
+
+No dejes que tu próximo cliente se vaya por no encontrar un botón. Escríbenos y te enseñamos cómo quedaría la tuya:
+📩 lead.and.quote@gmail.com
+💬 Mensaje directo a @_leadandquote_
+
+#opticas #optometria #gafasgraduadas #paginasweb #marketingparaopticas
 
 Título de YouTube: ¿Mejor así… o así? La revisión de la vista que necesita tu web

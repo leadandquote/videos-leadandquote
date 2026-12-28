@@ -79,7 +79,8 @@ Trabaja y sube los cambios directamente a la rama `main`, no a una rama `claude/
 - `autoPublish` true, para que se publique solo cuando el dueño lo apruebe.
 - Fechas de publicación: días 1, 7, 13, 19 y 25 de cada mes, a las 19:00. Máximo 5 vídeos al mes, porque el plan gratis permite 20 publicaciones y cada vídeo gasta 4.
 - Antes de crear nada, mira las publicaciones ya programadas. Si esa fecha ya tiene vídeo, no crees otro.
-- Texto: 2 o 3 frases, una llamada a la acción y entre 3 y 5 hashtags del nicho. Distinto en cada vídeo.
+- Texto: tiene que vender. Una pregunta o frase inicial que toque el problema del nicho, 1 o 2 frases con lo que pierde el negocio, qué hacemos nosotros con 3 ventajas concretas, una llamada a la acción clara y entre 3 y 5 hashtags del nicho. Distinto en cada vídeo, y sin precios nuestros, datos inventados ni resultados garantizados.
+- El texto lleva siempre el contacto, junto a la llamada a la acción: 📩 lead.and.quote@gmail.com y 💬 mensaje directo a @_leadandquote_. El dueño ha autorizado publicar ese correo.
 
 ## APROBACIÓN
 
