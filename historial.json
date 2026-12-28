@@ -13,5 +13,20 @@
     },
     "archivo": "videos/2027-01-01-opticas.mp4",
     "borrador": "https://app.metricool.com/planner/calendar?blogId=9322008&openWithPostUuid=873588832360222712"
+  },
+  {
+    "fecha": "2027-01-01",
+    "nicho": "gimnasios",
+    "servicio": "agentes de IA para WhatsApp",
+    "formato": "levantamiento de mensajes: cada mensaje sin contestar es un disco más en la barra",
+    "gancho": "1 de enero. Una barra de pesas cae: Mi propósito, apuntarme al gimnasio",
+    "frase_final": "Tú, las pesas. Los mensajes, nosotros.",
+    "serie": null,
+    "colores": {
+      "marca": ["#0E2745", "#3A8BE0", "#5FCBA6"],
+      "secundario": "#FFC72C"
+    },
+    "archivo": "videos/2027-01-01-gimnasios.mp4",
+    "borrador": "https://app.metricool.com/planner/calendar?blogId=9322008&openWithPostUuid=-6902705416642214520"
   }
 ]
