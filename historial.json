@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "fecha": "2027-01-01",
+    "nicho": "ópticas",
+    "servicio": "páginas web",
+    "formato": "revisión de la vista en la que se gradúa la web (¿mejor así o así?)",
+    "gancho": "¿Puedes leerlo? Un panel de letras borroso se aclara y dice TU WEB NO SE LEE",
+    "frase_final": "Webs que se leen sin forzar la vista.",
+    "serie": null,
+    "colores": {
+      "marca": ["#0E2745", "#0B1F3B", "#3A8BE0", "#5FCBA6"],
+      "secundario": "#FF7A59"
+    },
+    "archivo": "videos/2027-01-01-opticas.mp4",
+    "borrador": "https://app.metricool.com/planner/calendar?blogId=9322008&openWithPostUuid=873588832360222712"
+  }
+]

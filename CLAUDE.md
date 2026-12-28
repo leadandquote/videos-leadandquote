@@ -75,6 +75,7 @@ Trabaja y sube los cambios directamente a la rama `main`, no a una rama `claude/
 - Todo se crea SIEMPRE como borrador: `draft` true. Nunca crees una publicación con `draft` false por tu cuenta.
 - Una sola publicación con las 4 redes: Instagram como REEL, Facebook como REEL, TikTok, y YouTube como short con título propio y no dirigido a niños.
 - Etiquetas: `instagramData.isAiGenerated` true, `tiktokData.isAigc` true y `tiktokData.commercialContentOwnBrand` true.
+- Metricool exige `tiktokData.title`: pon el mismo título que en YouTube.
 - `autoPublish` true, para que se publique solo cuando el dueño lo apruebe.
 - Fechas de publicación: días 1, 7, 13, 19 y 25 de cada mes, a las 19:00. Máximo 5 vídeos al mes, porque el plan gratis permite 20 publicaciones y cada vídeo gasta 4.
 - Antes de crear nada, mira las publicaciones ya programadas. Si esa fecha ya tiene vídeo, no crees otro.
@@ -98,7 +99,7 @@ Trabaja y sube los cambios directamente a la rama `main`, no a una rama `claude/
 3. Enseña las 5 ideas en una frase cada una y cuál eliges. No esperes respuesta, sigue.
 4. Haz el vídeo en `proyectos/AAAA-MM-DD-nicho/` y pasa el control de calidad.
 5. Guárdalo como `videos/AAAA-MM-DD-nicho.mp4`, con la fecha en la que se publicará, y súbelo a `main`.
-6. Espera a que `https://USUARIO.github.io/videos-leadandquote/videos/ARCHIVO.mp4` responda con código 200 y tipo `video/mp4`. Puede tardar unos minutos.
+6. Espera a que `https://leadandquote.github.io/videos-leadandquote/videos/ARCHIVO.mp4` responda con código 200 y tipo `video/mp4`. Puede tardar unos minutos.
 7. Crea el borrador en Metricool para la próxima fecha libre y comprueba que existe, con las 4 redes y el vídeo adjunto.
 8. Apunta en `historial.json`: fecha, nicho, servicio, formato, gancho, frase final, serie, colores, archivo y enlace del borrador.
 9. Al terminar, di en pocas líneas: la idea, el enlace al vídeo, el texto, la fecha y el enlace al borrador. Si algo falla, dilo claramente con el error exacto. No digas que está hecho si no lo has comprobado.
