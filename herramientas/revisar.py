@@ -3,7 +3,7 @@
   python herramientas/revisar.py proyectos/AAAA-MM-DD-nicho [--video nombre-v2]
 
 Crea en .trabajo/PROYECTO/: hoja-1.png, hoja-2.png (16 fotogramas con la zona segura marcada)
-y comparar.png (este vídeo junto a los 3 anteriores).
+y comparar.png (este vídeo junto a otros 3 recientes).
 """
 import argparse
 import pathlib
@@ -123,7 +123,7 @@ def main():
     hoja(tomas[:8], 4, trabajo / "hoja-1.png", zona=True)
     hoja(tomas[8:], 4, trabajo / "hoja-2.png", zona=True)
 
-    otros = sorted(v for v in (RAIZ / "videos").glob("*.mp4") if v.name < video.name)[-3:]
+    otros = sorted(v for v in (RAIZ / "videos").glob("*.mp4") if v != video)[-3:]
     filas = []
     for v in [*otros, video]:
         d = ficha(v)[0]

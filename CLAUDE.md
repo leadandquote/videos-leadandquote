@@ -96,7 +96,7 @@ Trabaja y sube los cambios directamente a la rama `main`, no a una rama `claude/
 ## PASOS PARA CADA VÍDEO
 
 1. Prepara el entorno: `python herramientas/preparar.py`
-2. Lee `historial.json` y mira en Metricool qué fechas están ocupadas.
+2. Lee `historial.json` y mira en Metricool qué fechas están ocupadas. El nicho y el servicio de cada fecha están en `calendario.md`: respétalos. Si quedan menos de 5 fechas por delante, añade el bloque siguiente.
 3. Enseña las 5 ideas en una frase cada una y cuál eliges. No esperes respuesta, sigue.
 4. Haz el vídeo en `proyectos/AAAA-MM-DD-nicho/` y pasa el control de calidad.
 5. Guárdalo como `videos/AAAA-MM-DD-nicho.mp4`, con la fecha en la que se publicará, y súbelo a `main`.

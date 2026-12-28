@@ -1,6 +1,6 @@
 # Ópticas · "¿Mejor así… o así?"
 
-Publicación: 1 de enero de 2027, 19:00. Servicio: páginas web.
+Publicación: 28 de diciembre de 2026, 18:40 (adelantado a petición del dueño; estaba previsto para el 1 de enero). Servicio: páginas web.
 
 ## Ideas
 

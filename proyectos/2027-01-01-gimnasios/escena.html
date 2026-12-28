@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Gimnasios · Levantamiento de mensajes</title>
+<script src="../../marca/logo.js"></script>
+<style>
+  :root { --marino:#0E2745; --azul:#3A8BE0; --verde:#5FCBA6; --sol:#FFC72C; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--sol); }
+  body { font-family: "Segoe UI", "Open Sans", system-ui, sans-serif; color: var(--marino); }
+  .c { position: absolute; inset: 0; }
+  /* Rótulos de cartel deportivo: mayúsculas, inclinados y pegados a la izquierda */
+  .r { position: absolute; left: 84px; white-space: nowrap; font-weight: 900; text-transform: uppercase; letter-spacing: -4px; line-height: 1; transform-origin: 0 100%; }
+  #franjas { background: repeating-linear-gradient(112deg, transparent 0 150px, rgba(255,255,255,.20) 150px 300px); }
+  #persiana { position: absolute; left: 0; top: 0; width: 1080px; height: 1440px; background: repeating-linear-gradient(#17375F 0 58px, #0A1D36 58px 66px, #21497B 66px 72px); border-bottom: 34px solid #0A1D36; }
+  #cartel { position: absolute; left: 190px; top: 560px; width: 660px; height: 300px; border-radius: 26px; background: #fff; border: 14px solid var(--sol); display: grid; place-items: center; transform-origin: 330px -92px; }
+  #cartel b { font-weight: 900; font-size: 122px; letter-spacing: -4px; line-height: 1; }
+  #cartel i { position: absolute; top: -92px; width: 10px; height: 80px; background: #C9D6E4; font-style: normal; }
+  #cartel i::before { content: ""; position: absolute; left: -10px; top: -14px; width: 30px; height: 30px; border-radius: 50%; background: #C9D6E4; }
+  #verde { background: var(--verde); }
+  #rayosV { position: absolute; left: -460px; top: -240px; width: 2000px; height: 2000px; background: repeating-conic-gradient(rgba(255,255,255,.17) 0 9deg, transparent 9deg 18deg); border-radius: 50%; }
+  #suelo { position: absolute; left: 0; top: 1440px; width: 1080px; height: 480px; background: radial-gradient(circle, #1D3F6B 0 3px, transparent 4px) 0 0/54px 54px, radial-gradient(circle, #1D3F6B 0 3px, transparent 4px) 27px 27px/54px 54px, var(--marino); }
+  #suelo::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 16px; background: #07162A; }
+  .globo { position: absolute; left: 110px; top: 640px; width: 800px; height: 210px; border-radius: 60px; background: #fff; display: grid; place-items: center; font-weight: 800; font-size: 62px; letter-spacing: -2px; box-shadow: 0 22px 0 rgba(4,14,30,.35); }
+  .globo::after { content: ""; position: absolute; left: 110px; bottom: -46px; border: 26px solid transparent; border-top-color: #fff; border-left-color: #fff; }
+  #cuenta { position: absolute; left: 84px; top: 508px; display: flex; align-items: center; gap: 22px; color: #fff; font-weight: 800; font-size: 44px; letter-spacing: -1px; }
+  #cuenta b { display: grid; place-items: center; min-width: 100px; height: 100px; padding: 0 20px; border-radius: 50px; background: #E5484D; color: #fff; font-weight: 900; font-size: 64px; line-height: 1; }
+  .ficha { position: absolute; left: 110px; top: 690px; width: 800px; height: 236px; border-radius: 44px; background: #fff; padding: 30px 44px; box-shadow: 0 20px 0 rgba(14,39,69,.22); }
+  .ficha .q { font-size: 40px; font-weight: 600; color: #54687F; letter-spacing: -1px; }
+  .ficha .a { margin-top: 12px; font-size: 70px; font-weight: 900; letter-spacing: -3px; line-height: 1.1; white-space: nowrap; }
+  #cierre { background: var(--marino); }
+  #cta { position: absolute; left: 84px; top: 1190px; background: var(--sol); color: var(--marino); font-weight: 900; font-size: 60px; letter-spacing: -2px; padding: 24px 52px 30px; border-radius: 24px; }
+</style>
+</head>
+<body>
+<div id="mundo" class="c">
+  <div id="franjas" class="c"></div>
+  <div class="r" id="a1" data-texto style="top:276px;font-size:146px">1 de enero</div>
+  <div class="r" id="a2" data-texto style="top:470px;font-size:84px;color:#7A4B00">Mi propósito:</div>
+  <div class="r" id="a3" data-texto style="top:572px;font-size:122px">apuntarme</div>
+  <div class="r" id="a4" data-texto style="top:700px;font-size:122px">al gimnasio</div>
+  <div id="tachon" style="position:absolute;left:84px;top:842px;width:790px;height:20px;border-radius:10px;background:#1F6CC0;transform-origin:0 50%"></div>
+
+  <div id="noche" class="c">
+    <div id="persiana"></div>
+    <div id="cartel"><i style="left:100px"></i><i style="right:100px"></i><b data-texto>CERRADO</b></div>
+  </div>
+  <div class="r" id="b1" data-texto style="top:266px;font-size:80px;color:#fff">El gimnasio cierra.</div>
+  <div class="r" id="b2" data-texto style="top:358px;font-size:80px;color:var(--sol)">Los mensajes, no.</div>
+  <div class="r" id="c1" data-texto style="top:270px;font-size:120px;color:#fff">¿Y esto</div>
+  <div class="r" id="c2" data-texto style="top:392px;font-size:84px;color:var(--sol)">quién lo levanta?</div>
+
+  <div id="verde" class="c"><div id="rayosV"></div></div>
+  <div class="r" id="d1" data-texto style="top:264px;font-size:100px">Tu agente de IA</div>
+  <div class="r" id="d2" data-texto style="top:372px;font-size:64px;letter-spacing:-2px;color:#0B4A38">contesta tu WhatsApp.</div>
+
+  <div id="suelo"></div>
+  <svg id="barra" class="c" width="1080" height="1920" style="overflow:visible"></svg>
+  <div id="cuenta"><b id="num">0</b><span data-texto>sin contestar</span></div>
+  <div id="globos"></div>
+  <div id="fichas"></div>
+</div>
+
+<div id="cierre" class="c">
+  <div id="logo" style="position:absolute;left:84px;top:300px;width:230px;height:230px"></div>
+  <div class="r" id="f0" data-texto style="top:392px;left:350px;font-size:66px;letter-spacing:-2px;color:#fff;text-transform:none">Lead &amp; Quote</div>
+  <div class="r" id="f1" data-texto style="top:660px;font-size:112px;color:var(--sol)">Tú, las pesas.</div>
+  <div class="r" id="f2" data-texto style="top:800px;font-size:112px;color:#fff">Los mensajes,</div>
+  <div class="r" id="f3" data-texto style="top:920px;font-size:112px;color:var(--verde)">nosotros.</div>
+  <div id="cta"><span data-texto>Pide tu demo</span></div>
+  <div class="r" id="f4" data-texto style="top:1370px;font-size:48px;letter-spacing:0;font-weight:700;color:#CFE0F2;text-transform:none">@_leadandquote_</div>
+</div>
+<svg id="barraFin" class="c" width="1080" height="1920" style="overflow:visible"></svg>
+
+<script>
+const $ = id => document.getElementById(id);
+const lim = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const pr = (t, a, d) => lim((t - a) / d);
+const frena = x => 1 - Math.pow(1 - x, 4);
+const acelera = x => x * x * x;
+const suave = x => x * x * (3 - 2 * x);
+const mez = (a, b, x) => a + (b - a) * x;
+const pasa = x => x <= 0 ? 0 : 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2);
+const ver = (el, o) => { el.style.opacity = o; el.style.visibility = o < .002 ? 'hidden' : 'visible'; };
+
+/* Compás: 100 pulsos por minuto, 0,6 s cada uno. Todo golpe cae en un pulso. */
+const MENSAJES = ['¿Cuánto cuesta al mes?', '¿Hay clase de prueba?', '¿Abrís mañana?', '¿Tenéis yoga?'];
+const T0 = 7.2, PASO = 1.2;
+const discos = [...MENSAJES.map((_, i) => T0 + PASO * (i + 1)), 12.3, 12.6];   // cuándo encaja cada pareja
+const RESPUESTAS = [['¿Cuánto cuesta al mes?', '35 € al mes'], ['¿Hay clase de prueba?', 'Sí. ¿Sábado, 10:00?'], ['Perfecto', 'Plaza reservada']];
+const R0 = 17.4, RP = 1.8;
+window.DURACION = 26.4;
+window.EVENTOS = [
+  { t: .6, tipo: 'caida' }, { t: 1.2, tipo: 'sello' }, { t: 1.8, tipo: 'sello' },
+  { t: 4.8, tipo: 'persiana' }, { t: 6, tipo: 'sello' },
+  ...MENSAJES.map((_, i) => ({ t: T0 + PASO * i, tipo: 'aviso' })), ...discos.map(t => ({ t, tipo: 'disco' })),
+  { t: 13.2, tipo: 'sello' }, { t: 13.8, tipo: 'esfuerzo' }, { t: 15, tipo: 'caida' },
+  { t: 15.6, tipo: 'subida' }, { t: 16.2, tipo: 'enganche' }, ...RESPUESTAS.map((_, i) => ({ t: R0 + RP * i, tipo: 'respuesta' })),
+  ...RESPUESTAS.map((_, i) => ({ t: R0 + RP * i + .6, tipo: 'suelta' })), { t: 22.8, tipo: 'subida' }, { t: 23.4, tipo: 'sello' }, { t: 24, tipo: 'sello' }, { t: 24.6, tipo: 'sello' },
+];
+
+$('globos').innerHTML = MENSAJES.map(m => `<div class="globo"><span data-texto>${m}</span></div>`).join('');
+$('fichas').innerHTML = RESPUESTAS.map(([q, a]) => `<div class="ficha"><div class="q"><span data-texto>${q}</span></div><div class="a"><span data-texto>${a}</span></div></div>`).join('');
+$('logo').innerHTML = MARCA.logo(230);
+
+/* Rótulo que cae como un sello: grande y girado, y se clava en su sitio. */
+function sello(id, t, a, b = 99) {
+  const e = pr(t, a - .12, .12), s = pr(t, b, .18), el = $(id);
+  ver(el, t < a - .12 || s >= 1 ? 0 : 1);
+  const golpe = 1 + Math.exp(-Math.max(0, t - a) * 14) * .05 * (t >= a ? Math.cos((t - a) * 50) : 0);
+  el.style.transform = `translateX(${-acelera(s) * 1100}px) scale(${mez(1.7, 1, acelera(e)) * golpe}) skewX(-8deg)`;
+  if (e < 1) el.style.opacity = e;
+}
+
+/* ---------- la barra ---------- */
+const SUELO = 1440, RADIO = 205, REPOSO = SUELO - RADIO;
+const COLORES = ['#E5484D', '#1F6CC0', '#FF8A3D', '#2E9C7A', '#8A63D2', '#E5484D'];
+const BRILLO = ['#F27C80', '#5B9BE0', '#FFB27E', '#5FCBA6', '#B197E8', '#F27C80'];
+// Altura de la barra en x, con los extremos en y y el centro h por encima.
+const alto = (x, y, h) => y - h * (1 - ((x - 540) / 500) ** 2);
+function disco(x, y, giro, i, op = 1, extra = '') {
+  const r = RADIO - (i > 3 ? 40 : 0), w = 46;
+  const c = i < 0 ? '#3B5B88' : COLORES[i], b = i < 0 ? '#7C9BC4' : BRILLO[i];
+  return `<g transform="translate(${x} ${y}) rotate(${giro}) ${extra}" opacity="${op}"><rect x="${-w / 2}" y="${-r}" width="${w}" height="${2 * r}" rx="15" fill="${c}" stroke="#07162A" stroke-width="5"/><rect x="${-w / 2 + 9}" y="${-r + 20}" width="9" height="${2 * r - 40}" rx="4" fill="${b}"/></g>`;
+}
+function dibujaBarra(y, h, t, correas) {
+  const pend = x => Math.atan(2 * h * (x - 540) / 250000) * 57.3;
+  const curva = `M20 ${alto(20, y, h)}Q540 ${y - 2 * h + (y - alto(20, y, h))} 1060 ${alto(1060, y, h)}`;
+  let s = `<path d="${curva}" fill="none" stroke="#07162A" stroke-width="36" stroke-linecap="round"/><path d="${curva}" fill="none" stroke="#C9D6E4" stroke-width="25" stroke-linecap="round"/>`;
+  const agarre = [...Array(9)].map((_, i) => 460 + i * 20).map(x => `<path d="M${x} ${alto(x, y, h) - 10}l-6 20" stroke="#8296AC" stroke-width="5"/>`).join('');
+  s += agarre;
+  for (const lado of [-1, 1]) {
+    const x0 = 540 + lado * 212;
+    s += disco(x0, alto(x0, y, h), pend(x0), -1);
+    discos.forEach((ta, i) => {
+      const x = 540 + lado * (258 + i * 49);
+      const entra = pr(t, ta - .25, .25); if (entra <= 0) return;
+      // Cada respuesta quita dos parejas, de fuera hacia dentro.
+      const suelta = R0 + RP * Math.floor((5 - i) / 2) + .6 + (i % 2 ? 0 : .12), f = Math.max(0, t - suelta);
+      if (f > 1) return;
+      const px = x + lado * (1 - acelera(entra)) * 520 + lado * f * 620, py = alto(x, y, h) - f * 760 + f * f * 2300;
+      s += disco(px, py, pend(x) + lado * f * 420, i);
+    });
+    const xt = 540 + lado * 495;
+    s += `<rect x="${xt - 14}" y="${alto(xt, y, h) - 21}" width="28" height="42" rx="8" fill="#8296AC" stroke="#07162A" stroke-width="5"/>`;
+  }
+  if (correas !== null) {
+    for (const x of [425, 655]) s = `<path d="M${540 + (x - 540) * .6} ${correas}L${x} ${alto(x, y, h)}" stroke="#0E2745" stroke-width="20"/>` + s + `<rect x="${x - 25}" y="${alto(x, y, h) - 32}" width="50" height="64" rx="14" fill="#FFC72C" stroke="#07162A" stroke-width="6"/>`;
+    // Módulo del agente: cuadrado de la marca con un bocadillo y una chispa.
+    s += `<g transform="translate(540 ${correas - 78})"><rect x="-105" y="-92" width="210" height="184" rx="46" fill="#0E2745" stroke="#fff" stroke-width="8"/><path d="M-52-42h104a20 20 0 0 1 20 20v36a20 20 0 0 1-20 20h-64l-30 27v-27h-10a20 20 0 0 1-20-20v-36a20 20 0 0 1 20-20z" fill="#fff"/><path d="M0-34q5 25 30 30q-25 5-30 30q-5-25-30-30q25-5 30-30z" fill="#3A8BE0"/></g>`;
+  }
+  return s;
+}
+// Polvo que levanta cada golpe contra el suelo.
+function polvo(t, a) {
+  const e = pr(t, a, .55); if (e <= 0 || e >= 1) return '';
+  return [...Array(14)].map((_, i) => { const l = i % 2 ? 1 : -1, k = (i * 37 % 10) / 10; return `<circle cx="${540 + l * (300 + k * 160 + frena(e) * (90 + k * 170))}" cy="${SUELO - 8 - Math.sin(e * Math.PI) * (30 + k * 95)}" r="${(12 + k * 20) * (1 - e)}" fill="#fff" opacity=".85"/>`; }).join('');
+}
+
+function pinta(t) {
+  /* sacudida de cámara en los golpes fuertes */
+  let sx = 0, sy = 0;
+  for (const [a, f] of [[.6, 26], [4.8, 16], [15, 30], ...discos.map(d => [d, 9])]) if (t >= a && t < a + .5) { const k = Math.exp(-(t - a) * 11) * f; sy += k * Math.cos((t - a) * 62); sx += k * .4 * Math.sin((t - a) * 49); }
+  $('mundo').style.transform = `translate(${sx}px, ${sy}px) scale(1.03)`;
+
+  /* 1 · propósito */
+  $('franjas').style.transform = `translateX(${(t * 60) % 324 - 324}px) scaleX(1.7)`;
+  sello('a1', t, .6, 4.62); sello('a2', t, 1.2, 4.62); sello('a3', t, 1.8, 4.62); sello('a4', t, 1.95, 4.62);
+  $('tachon').style.transform = `scaleX(${frena(pr(t, 2.4, .4))}) skewX(-8deg)`; ver($('tachon'), t > 2.4 && t < 4.62 ? 1 : 0);
+
+  /* 2 · persiana y cartel */
+  const baja = acelera(pr(t, 4.45, .35));
+  ver($('noche'), t > 4.4 && t < 16 ? 1 : 0);
+  $('persiana').style.transform = `translateY(${-1500 * (1 - baja)}px)`;
+  const c = t - 4.8, fuera = acelera(pr(t, 6.85, .35));
+  ver($('cartel'), t > 4.6 && t < 7.2 ? 1 : 0);
+  $('cartel').style.transform = `translateY(${-900 * (1 - acelera(pr(t, 4.6, .25))) - 1200 * fuera}px) rotate(${c > 0 ? Math.exp(-c * 1.3) * 13 * Math.cos(c * 6.5) : 0}deg)`;
+  sello('b1', t, 5.1, 12.9); sello('b2', t, 6, 12.9);
+
+  /* 3 · mensajes que se convierten en discos */
+  [...$('globos').children].forEach((g, i) => {
+    const a = T0 + PASO * i, e = pr(t, a - .05, .25), s = pr(t, a + .9, .2);
+    ver(g, e <= 0 || s >= 1 ? 0 : 1);
+    g.style.transform = `translateY(${(1 - pasa(e)) * -620}px) translateY(${acelera(s) * 420}px) scale(${1 - s * .55}, ${1 - s * .8})`;
+  });
+  const n = discos.filter(d => t >= d).length, quedan = Math.max(0, n - 2 * RESPUESTAS.filter((_, i) => t >= R0 + RP * i + .6).length);
+  const ult = Math.max(0, ...discos.filter(d => t >= d)), late = 1 + .35 * Math.exp(-(t - ult) * 9);
+  $('num').textContent = n; $('num').style.transform = `scale(${n ? late : 1})`;
+  ver($('cuenta'), t >= T0 + PASO && t < 15.5 ? 1 : 0);
+
+  /* 4 · ¿quién lo levanta? */
+  sello('c1', t, 13.2, 15.35); sello('c2', t, 13.5, 15.35);
+
+  /* 5 · el agente */
+  ver($('verde'), t > 15.4 && t < 23.6 ? 1 : 0);
+  $('verde').style.clipPath = `circle(${suave(pr(t, 15.45, .55)) * 1700}px at 540px 1240px)`;
+  $('rayosV').style.transform = `rotate(${t * 7}deg)`;
+  sello('d1', t, 16.2); sello('d2', t, 16.8);
+  if (t >= 22.7) { ver($('d1'), 1 - pr(t, 22.75, .15)); ver($('d2'), 1 - pr(t, 22.75, .15)); }
+  [...$('fichas').children].forEach((f, i) => {
+    const a = R0 + RP * i, e = pr(t, a, .3), s = pr(t, a + RP - .16, .16);
+    ver(f, e <= 0 || s >= 1 ? 0 : 1);
+    f.style.transform = `translateX(${(1 - frena(e)) * 1000 - acelera(s) * 1100}px)`;
+    const r = f.children[1], k = pr(t, a + .45, .22); ver(r, k > 0 ? 1 : 0); r.style.transformOrigin = '0 60%'; r.style.transform = `scale(${pasa(k)})`;
+    r.style.color = i === 2 ? '#17815F' : '#0E2745';
+  });
+
+  /* barra: caída, intento fallido, elevación y salida */
+  let y = REPOSO, h = 0, correas = null;
+  if (t < .6) y = mez(330, REPOSO, acelera(pr(t, -.25, .85)));
+  else if (t < 1.2) y -= Math.abs(Math.sin((t - .6) * 9)) * 70 * Math.exp(-(t - .6) * 6);
+  if (t > 13.8 && t < 15) { const k = pr(t, 13.8, .9); h = suave(k) * 92 + Math.sin(t * 58) * 5 * k; if (t > 14.88) h *= 1 - pr(t, 14.88, .12); }
+  if (t >= 15 && t < 15.6) h = -14 * Math.exp(-(t - 15) * 9) * Math.cos((t - 15) * 40);
+  if (t > 15.6) {
+    const llega = frena(pr(t, 15.6, .6)), iza = suave(pr(t, 16.2, .7)), peso = quedan / 6;
+    y = REPOSO - iza * 95 + Math.sin(t * 2.2) * 5 * iza; h = 34 * iza * peso;
+    correas = mez(-120, 640, llega) + Math.sin(t * 2.2) * 5 * iza;
+    if (t < 16.2) correas = mez(-120, 640, llega);
+  }
+  const salida = acelera(pr(t, 22.8, .62)) * 1700;
+  let svg = polvo(t, .6) + polvo(t, 15) + discos.map(d => polvo(t, d)).join('');
+  if (t < 22.8) svg = dibujaBarra(y, h, t, correas) + svg;
+  $('barra').innerHTML = svg;
+
+  /* 6 · la barra vacía sube y destapa el cierre */
+  ver($('cierre'), t > 22.8 ? 1 : 0);
+  const yb = y - salida; $('cierre').style.clipPath = `inset(${Math.max(0, yb)}px 0 0 0)`;
+  ver($('barraFin'), t >= 22.8 && t < 23.5 ? 1 : 0);
+  if (t >= 22.8 && t < 23.5) $('barraFin').innerHTML = dibujaBarra(yb, 0, t, correas - salida);
+  const lo = pasa(pr(t, 23.15, .35)); $('logo').style.transform = `scale(${lo})`;
+  sello('f0', t, 23.4); sello('f1', t, 23.7); sello('f2', t, 24.3); sello('f3', t, 24.6);
+  const b = pasa(pr(t, 24.9, .3)), pulso = t > 25.2 ? Math.sin((t - 25.2) / .6 * Math.PI) ** 2 * .035 : 0;
+  ver($('cta'), t > 24.9 ? 1 : 0); $('cta').style.transformOrigin = '30% 50%'; $('cta').style.transform = `scale(${b + pulso}) skewX(-8deg)`;
+  sello('f4', t, 25.2);
+}
+window.pinta = pinta;
+document.fonts.ready.then(() => { pinta(0); window.LISTO = true; });
+</script>
+</body>
+</html>
