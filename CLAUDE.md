@@ -32,12 +32,15 @@ Trabaja y sube los cambios directamente a la rama `main`, no a una rama `claude/
 - 1 de automatizaciones: recordatorios, reservas, reactivar clientes antiguos, informes
 - 1 de la marca Lead & Quote en general, sin nicho
 
+El nicho no es obligatorio en ninguno: vale cualquier tipo de vídeo que nos promocione. Los de webs, agentes de IA y automatizaciones también pueden hablar a cualquier negocio. Por ejemplo: enseñar cómo trabaja un agente de IA, explicar un servicio, un consejo útil, un mito, humor sobre el día a día de un negocio o quiénes somos. Los nichos siguen valiendo; se trata de variar.
+
 ## NICHOS
 
 - Ya usados en anuncios anteriores: clínicas, clínicas estéticas, hoteles, restaurantes e inmobiliarias. Se pueden repetir más adelante con una idea totalmente distinta, pero empieza por nichos nuevos.
 - Ideas de nichos nuevos: peluquerías, barberías, talleres mecánicos, gimnasios, autoescuelas, veterinarios, fisioterapeutas, reformas, fontaneros, electricistas, asesorías, abogados, floristerías, panaderías, academias, casas rurales, hípicas, tiendas de ropa, ópticas, estudios de tatuaje, bodegas, jardinería, mudanzas, guarderías caninas, organizadores de eventos.
 - No te limites a esa lista: busca y propón otros nichos donde perder un mensaje o no tener web cueste clientes.
-- Cada vídeo parte de un problema real y concreto de ese nicho. Prueba: si el guion sirve igual para otro nicho cambiando una palabra, no vale.
+- Si el vídeo va dirigido a un nicho, parte de un problema real y concreto de ese nicho. Prueba: si el guion sirve igual para otro nicho cambiando una palabra, no vale.
+- Si no lleva nicho, parte de una sola idea clara sobre lo que hacemos, válida para cualquier negocio. En el nombre del archivo, pon el tema en lugar del nicho, y en `historial.json`, nicho "sin nicho".
 
 ## FORMATOS CREATIVOS (ejemplos; inventa otros)
 
@@ -59,9 +62,9 @@ Trabaja y sube los cambios directamente a la rama `main`, no a una rama `claude/
 ## NO REPETIR
 
 - Lee `historial.json` entero antes de pensar una idea.
-- No repitas formato en los últimos 8 vídeos, ni nicho en los últimos 6, ni gancho, ni frase final nunca.
+- No repitas formato en los últimos 8 vídeos, ni nicho en los últimos 6 (los vídeos sin nicho no cuentan), ni gancho, ni frase final nunca.
 - Excepción, las series: 3 a 5 vídeos seguidos con un hilo común y nichos distintos, por ejemplo "Si tu negocio hablara". Comparten nombre y estilo, pero cambian historia, chiste y escenas. Como máximo una serie cada 15 vídeos.
-- Para cada vídeo piensa 5 ideas muy distintas, puntúalas de 1 a 10 en originalidad, claridad y relación con el nicho, y haz solo la mejor. Descarta siempre la primera que se te ocurra si se parece a un anuncio típico.
+- Para cada vídeo piensa 5 ideas muy distintas, al menos una de ellas sin nicho, puntúalas de 1 a 10 en originalidad, claridad y relación con el nicho o con lo que promocionamos, y haz solo la mejor. Descarta siempre la primera que se te ocurra si se parece a un anuncio típico.
 
 ## CONTROL DE CALIDAD (obligatorio antes de entregar)
 
@@ -79,7 +82,7 @@ Trabaja y sube los cambios directamente a la rama `main`, no a una rama `claude/
 - `autoPublish` true, para que se publique solo cuando el dueño lo apruebe.
 - Fechas de publicación: días 1, 7, 13, 19 y 25 de cada mes, a las 19:00. Máximo 5 vídeos al mes, porque el plan gratis permite 20 publicaciones y cada vídeo gasta 4.
 - Antes de crear nada, mira las publicaciones ya programadas. Si esa fecha ya tiene vídeo, no crees otro.
-- Texto: tiene que vender. Una pregunta o frase inicial que toque el problema del nicho, 1 o 2 frases con lo que pierde el negocio, qué hacemos nosotros con 3 ventajas concretas, una llamada a la acción clara y entre 3 y 5 hashtags del nicho. Distinto en cada vídeo, y sin precios nuestros, datos inventados ni resultados garantizados.
+- Texto: tiene que vender. Una pregunta o frase inicial que toque un problema real del negocio, 1 o 2 frases con lo que pierde el negocio, qué hacemos nosotros con 3 ventajas concretas, una llamada a la acción clara y entre 3 y 5 hashtags del nicho o del tema. Distinto en cada vídeo, y sin precios nuestros, datos inventados ni resultados garantizados.
 - El texto lleva siempre el contacto, junto a la llamada a la acción: 📩 lead.and.quote@gmail.com y 💬 mensaje directo a @_leadandquote_. El dueño ha autorizado publicar ese correo.
 
 ## APROBACIÓN
@@ -96,7 +99,7 @@ Trabaja y sube los cambios directamente a la rama `main`, no a una rama `claude/
 ## PASOS PARA CADA VÍDEO
 
 1. Prepara el entorno: `python herramientas/preparar.py`
-2. Lee `historial.json` y mira en Metricool qué fechas están ocupadas. El nicho y el servicio de cada fecha están en `calendario.md`: respétalos. Si quedan menos de 5 fechas por delante, añade el bloque siguiente.
+2. Lee `historial.json` y mira en Metricool qué fechas están ocupadas. El nicho y el servicio de cada fecha están en `calendario.md`. Respeta el servicio; el nicho se puede cambiar por una idea sin nicho si es claramente mejor, y entonces se corrige el calendario y se le dice al dueño al pedir la aprobación. Si quedan menos de 5 fechas por delante, añade el bloque siguiente, mezclando vídeos con y sin nicho.
 3. Enseña las 5 ideas en una frase cada una y cuál eliges. No esperes respuesta, sigue.
 4. Haz el vídeo en `proyectos/AAAA-MM-DD-nicho/` y pasa el control de calidad.
 5. Guárdalo como `videos/AAAA-MM-DD-nicho.mp4`, con la fecha en la que se publicará, y súbelo a `main`.

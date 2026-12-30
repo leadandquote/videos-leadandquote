@@ -3,7 +3,7 @@
 Un vídeo cada 6 días, a las 19:00 (Europe/Madrid), en Instagram, Facebook, TikTok y YouTube.
 Cada bloque de 5 reparte: 2 de páginas web, 1 de agentes de IA para WhatsApp, 1 de automatizaciones y 1 de la marca.
 
-El nicho y el servicio de cada fecha están decididos. La idea es solo un punto de partida: antes de hacer el vídeo hay que pensar 5 y quedarse con la mejor. Si el dueño cambia algo, se cambia aquí.
+El servicio de cada fecha está decidido. El nicho es el previsto, pero no es obligatorio: si una idea sin nicho es claramente mejor, se hace esa, se corrige esta tabla y se le dice al dueño al pedir la aprobación. La idea es solo un punto de partida: antes de hacer el vídeo hay que pensar 5 y quedarse con la mejor. Si el dueño cambia algo, se cambia aquí.
 
 | Fecha | Nicho | Servicio | Punto de partida |
 | --- | --- | --- | --- |
